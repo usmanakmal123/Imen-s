@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Imens | Luxury Menswear</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0f0f0f;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:white;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      z-index:1000;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      backdrop-filter:blur(14px);
+      background:rgba(0,0,0,0.45);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      animation:fadeDown 1s ease;
+    }
+
+    .logo{
+      font-family:'Cinzel', serif;
+      font-size:2rem;
+      font-weight:700;
+      letter-spacing:4px;
+      color:#d4af37;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:35px;
+    }
+
+    .nav-links a{
+      position:relative;
+      font-size:15px;
+      letter-spacing:1px;
+      transition:0.3s;
+    }
+
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      width:0%;
+      height:2px;
+      background:#d4af37;
+      left:0;
+      bottom:-6px;
+      transition:0.4s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .nav-links a:hover{
+      color:#d4af37;
+    }
+
+    /* HERO SECTION */
+
+    .hero{
+      height:100vh;
+      min-height:700px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .slides{
+      position:absolute;
+      width:100%;
+      height:100%;
+      animation:slider 18s infinite;
+
+      background-size:cover;
+      background-position:center top;
+      background-repeat:no-repeat;
+
+      opacity:0;
+    }
+
+    /* HERO IMAGES */
+
+    .slide1{
+      background-image:
+      linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.65)),
+      url('https://i.pinimg.com/736x/c9/28/29/c928296d9ded6239159bf82e1ce3e365.jpg');
+    }
+
+    .slide2{
+      background-image:
+      linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.65)),
+      url('https://yt3.googleusercontent.com/ikB8ZUkaQ9yIBeJGG78V4gtWv1fJPOPsb0szSCwP-Abcmen8UYXrTckPHJKgXE-3z72umyT0=s900-c-k-c0x00ffffff-no-rj');
+      animation-delay:6s;
+    }
+
+    .slide3{
+      background-image:
+      linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.65)),
+      url('https://tse1.mm.bing.net/th/id/OIP.37AyftXw7V0pvHvt5YHojAHaHy?pid=Api&h=220&P=0');
+      animation-delay:12s;
+    }
+
+    /* HERO CONTENT (SHIFTED LEFT) */
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;   /* LEFT ALIGN */
+      text-align:left;          /* LEFT TEXT */
+      padding:0 8%;
+    }
+
+    .hero-content h1{
+      font-family:'Cinzel', serif;
+      font-size:5rem;
+      letter-spacing:6px;
+      margin-bottom:20px;
+      animation:fadeUp 1.5s ease;
+    }
+
+    .hero-content p{
+      max-width:550px;
+      line-height:1.8;
+      color:#ddd;
+      font-size:1.1rem;
+      animation:fadeUp 2s ease;
+    }
+
+    .hero-btn{
+      margin-top:35px;
+      padding:15px 38px;
+      border:none;
+      background:#d4af37;
+      color:black;
+      font-weight:600;
+      border-radius:40px;
+      cursor:pointer;
+      transition:0.4s;
+      font-size:15px;
+      letter-spacing:1px;
+      animation:fadeUp 2.5s ease;
+    }
+
+    .hero-btn:hover{
+      transform:translateY(-4px) scale(1.04);
+      box-shadow:0 15px 35px rgba(212,175,55,0.35);
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-family:'Cinzel', serif;
+      font-size:3rem;
+      color:#d4af37;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#aaa;
+      letter-spacing:1px;
+    }
+
+    /* VAULT SECTION */
+
+    .vault{
+      padding:120px 8%;
+      background:#121212;
+    }
+
+    /* 3 CARDS PER ROW */
+
+    .vault-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:35px;
+    }
+
+    .card{
+      background:#1b1b1b;
+      border-radius:22px;
+      overflow:hidden;
+      transition:0.5s;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 25px 50px rgba(0,0,0,0.5);
+    }
+
+    .card img{
+      width:100%;
+      height:380px;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .card:hover img{
+      transform:scale(1.05);
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      font-size:1.4rem;
+      margin-bottom:10px;
+      color:#fff;
+    }
+
+    .card-content p{
+      color:#aaa;
+      font-size:14px;
+      line-height:1.7;
+      margin-bottom:15px;
+    }
+
+    .price{
+      color:#d4af37;
+      font-weight:600;
+      font-size:18px;
+    }
+
+    /* LUXURY SECTION */
+
+    .luxury{
+      padding:120px 10%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      align-items:center;
+      gap:70px;
+      background:#0f0f0f;
+    }
+
+    .luxury img{
+      width:100%;
+      border-radius:25px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .luxury-content h2{
+      font-family:'Cinzel', serif;
+      font-size:3rem;
+      margin-bottom:25px;
+      color:#d4af37;
+    }
+
+    .luxury-content p{
+      color:#ccc;
+      line-height:2;
+      margin-bottom:20px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:40px 8%;
+      text-align:center;
+      background:#090909;
+      color:#888;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes slider{
+      0%{opacity:0;}
+      10%{opacity:1;}
+      30%{opacity:1;}
+      40%{opacity:0;}
+      100%{opacity:0;}
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:992px){
+      .vault-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media(max-width:768px){
+
+      .hero-content h1{
+        font-size:3rem;
+      }
+
+      .navbar{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .nav-links{
+        gap:18px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .vault-grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">IMENS</div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Vault</a>
+      <a href="#">Luxury</a>
+      <a href="#">Collections</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="slides slide1"></div>
+    <div class="slides slide2"></div>
+    <div class="slides slide3"></div>
+
+    <div class="hero-content">
+      <h1>IMENSE LUXURY</h1>
+      <p>
+        Crafted for men who embody elegance, confidence, and timeless class.
+        Premium fabrics. Elevated design. Luxury fashion made affordable.
+      </p>
+      <button class="hero-btn">Explore Collection</button>
+    </div>
+
+  </section>
+
+  <!-- VAULT -->
+  <section class="vault">
+
+    <div class="section-title">
+      <h2>The Vault</h2>
+      <p>Curated Menswear Collection</p>
+    </div>
+
+    <div class="vault-grid">
+
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/c9/28/29/c928296d9ded6239159bf82e1ce3e365.jpg">
+        <div class="card-content">
+          <h3>Royal Black Suit</h3>
+          <p>Elegant premium tailored wear with exceptional comfort.</p>
+          <div class="price">$120</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7">
+        <div class="card-content">
+          <h3>Classic Urban Fit</h3>
+          <p>Luxury streetwear with modern masculine aesthetics.</p>
+          <div class="price">$90</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d">
+        <div class="card-content">
+          <h3>Golden Prestige</h3>
+          <p>Designed for bold elegance and refined class.</p>
+          <div class="price">$140</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf">
+        <div class="card-content">
+          <h3>Executive White</h3>
+          <p>Minimal luxury crafted with elite fabric textures.</p>
+          <div class="price">$110</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518">
+        <div class="card-content">
+          <h3>Modern Heritage</h3>
+          <p>Classic silhouettes fused with modern tailoring.</p>
+          <div class="price">$99</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234">
+        <div class="card-content">
+          <h3>Midnight Collection</h3>
+          <p>Luxury essentials for everyday confidence and style.</p>
+          <div class="price">$135</div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LUXURY -->
+  <section class="luxury">
+
+    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf">
+
+    <div class="luxury-content">
+      <h2>Luxury Without Limits</h2>
+      <p>IMENS is more than fashion — it is presence, confidence, and timeless elegance.</p>
+      <p>Premium fabrics, refined tailoring, and affordable luxury for modern men.</p>
+      <button class="hero-btn">Discover More</button>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 IMENS — Timeless Luxury Menswear
+  </footer>
+
+</body>
+</html>
